@@ -1,0 +1,27 @@
+image:
+  repository: filebrowser/filebrowser
+  tag: latest
+  pullPolicy: IfNotPresent
+
+service:
+  type: NodePort
+  port: 8080
+
+persistence:
+  srv:
+    enabled: true
+    hostPath: /mnt/tank/data
+    mountPath: /srv
+  config:
+    enabled: true
+    hostPath: /mnt/tank/filebrowser/config
+    mountPath: /config
+  database:
+    enabled: true
+    hostPath: /mnt/tank/filebrowser/db
+    mountPath: /database
+
+env:
+  PUID: "568"
+  PGID: "568"
+  TZ: "Asia/Dhaka"

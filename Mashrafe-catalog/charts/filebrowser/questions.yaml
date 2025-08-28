@@ -1,0 +1,48 @@
+questions:
+  - variable: service.port
+    label: Web Port (Host)
+    description: Host port to expose File Browser
+    schema:
+      type: int
+      default: 8080
+      min: 1
+      max: 65535
+
+  - variable: persistence.srv.hostPath
+    label: Data path (host)
+    description: Dataset to browse (/srv inside container)
+    schema:
+      type: path
+      default: /mnt/tank/data
+
+  - variable: persistence.config.hostPath
+    label: Config path (host)
+    description: Stores settings/branding (/config)
+    schema:
+      type: path
+      default: /mnt/tank/filebrowser/config
+
+  - variable: persistence.database.hostPath
+    label: Database path (host)
+    description: Stores filebrowser.db (/database)
+    schema:
+      type: path
+      default: /mnt/tank/filebrowser/db
+
+  - variable: env.PUID
+    label: PUID
+    schema:
+      type: string
+      default: "568"
+
+  - variable: env.PGID
+    label: PGID
+    schema:
+      type: string
+      default: "568"
+
+  - variable: env.TZ
+    label: Timezone
+    schema:
+      type: string
+      default: "Asia/Dhaka"
